@@ -60,9 +60,9 @@ The app reads `.env` when it runs from the project folder.
 
 | Method | Path | Description |
 |---|---|---|
-| GET | `` | Convert an amount |
-| GET | `` | List supported currencies |
-| GET | `` | Past conversions, newest first | 
+| GET | `/api/convert?from=USD&to=EUR&amount=100` | Convert an amount |
+| GET | `/api/currencies` | List supported currencies |
+| GET | `/api/history?page=0&size=20` | Past conversions, newest first | 
 
 Example:
 
@@ -84,9 +84,9 @@ Errors use the problem-detail format:
 
 | Case | Status |
 |---|---|
-| Invalide or missing input | 400 | 
+| Invalid or missing input | 400 | 
 | Unsupported currency | 400 | 
-| Rate provider down or timit out | 503 | 
+| Rate provider down or time out | 503 | 
 | Unexpected error | 500 | 
 
 500 and 503 responses return generic messages; details are only written to the log. 
@@ -117,8 +117,8 @@ Docker must be running, because database tests use a real PostgreSQL container (
 
 ```
 src/main/java/.../currencyconverter
-    client/        -> Fraknfurter HTTP client
-    config/        -> secutiry, OpenAPI, RestClient, Clock
+    client/        -> Frankfurter HTTP client
+    config/        -> security, OpenAPI, RestClient, Clock
     controller/    -> REST endpoints
     dto/           -> response objects
     exception/     -> domain exceptions and global handler
