@@ -20,6 +20,7 @@ A Spring Boot web app that converts amounts between currencies using live exchan
 
 ![Swagger UI](docs/images/swagger.png)
 
+![CI](https://github.com/dmytrozelinskyy/currency-converter/actions/workflows/ci.yml/badge.svg)
 ## Tech Stack
 
 - Java 21, Spring Boot 4 (Web MVC, Data JPA, Security, Validation)
